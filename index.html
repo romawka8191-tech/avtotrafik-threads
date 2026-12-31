@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Автотрафик из Threads</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Автотрафик из Threads</h1>
+    <p>Система находит удачные ветки, адаптирует под ваш голос и распределяет в контент-плане. Меньше времени на контент — больше на клиентов.</p>
+  </header>
+
+  <main>
+    <section id="connect">
+      <h2>Подключение профиля</h2>
+      <p>Бесплатно. Использует официальный Threads API (ваш access token).</p>
+      <label>Threads User ID: <input type="text" id="userId" placeholder="123456789"></label>
+      <label>Access Token: <input type="password" id="token" placeholder="длинный токен"></label>
+      <button onclick="connectProfile()">Подключить и загрузить голос</button>
+      <div id="profileInfo"></div>
+    </section>
+
+    <section id="search">
+      <h2>Поиск удачных веток</h2>
+      <label>Ключевые слова (ниша): <input type="text" id="keywords" placeholder="эксперт по продажам, клиенты"></label>
+      <button onclick="searchThreads()">Найти топовые ветки</button>
+      <div id="searchResults"></div>
+    </section>
+
+    <section id="adapt">
+      <h2>Адаптация и план</h2>
+      <div id="selectedThread"></div>
+      <button onclick="adaptSelected()">Адаптировать под голос</button>
+      <div id="adaptedText"></div>
+      <button onclick="addToPlan()">Добавить в план</button>
+    </section>
+
+    <section id="plan">
+      <h2>Контент-план</h2>
+      <ul id="contentPlan"></ul>
+      <button onclick="runAutopilot()">Режим автопилота (найти + адаптировать + добавить 5 веток)</button>
+      <button onclick="publishNext()">Опубликовать следующую</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>Режим автопилота: система сама ищет, адаптирует и ставит в очередь. Публикация требует подтверждения.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
